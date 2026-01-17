@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { 
-  Facebook, 
-  Twitter, 
-  Linkedin, 
+import {
+  Facebook,
+  Twitter,
+  Linkedin,
   Instagram,
-  ArrowUpRight 
+  ArrowUpRight,
 } from "lucide-react";
 
 const footerLinks = {
@@ -22,13 +22,7 @@ const footerLinks = {
     "Training Programs",
     "Placement Assistance",
   ],
-  company: [
-    "About Us",
-    "Careers",
-    "Blog",
-    "Contact",
-    "Support",
-  ],
+  company: ["About Us", "Careers", "Blog", "Contact", "Support"],
 };
 
 const socialLinks = [
@@ -52,24 +46,34 @@ export const Footer = () => {
               className="flex items-center gap-2 mb-6"
             >
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary via-blue-500 to-violet-500 flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold text-lg">SS</span>
+                <span className="text-primary-foreground font-display font-bold text-lg">
+                  SS
+                </span>
               </div>
               <div className="flex flex-col">
-                <span className="font-display font-bold text-lg">S. S. Solution</span>
-                <span className="text-[10px] text-muted-foreground -mt-1">Software & Digital Services</span>
+                <span className="font-display font-bold text-lg">
+                  S. S. Solution
+                </span>
+                <span className="text-[10px] text-muted-foreground -mt-1">
+                  Software & Digital Services
+                </span>
               </div>
             </motion.div>
+
             <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-sm">
-              Leading IT & Software Solutions company providing 80+ business-specific software categories, 
-              website development, digital marketing, and training programs.
+              Leading IT & Software Solutions company providing 80+ business-specific
+              software categories, website development, digital marketing, and
+              training programs.
             </p>
-            
+
             {/* Social Links */}
             <div className="flex items-center gap-3">
               {socialLinks.map((social, index) => (
                 <motion.a
                   key={index}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
@@ -80,14 +84,16 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Links Columns */}
+          {/* Software */}
           <div>
-            <h4 className="font-display font-bold text-sm uppercase tracking-wider mb-4">Software</h4>
+            <h4 className="font-display font-bold text-sm uppercase tracking-wider mb-4">
+              Software
+            </h4>
             <ul className="space-y-3">
               {footerLinks.software.map((link) => (
                 <li key={link}>
-                  <a 
-                    href="#" 
+                  <a
+                    href="#"
                     className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 group"
                   >
                     {link}
@@ -98,13 +104,16 @@ export const Footer = () => {
             </ul>
           </div>
 
+          {/* Services */}
           <div>
-            <h4 className="font-display font-bold text-sm uppercase tracking-wider mb-4">Services</h4>
+            <h4 className="font-display font-bold text-sm uppercase tracking-wider mb-4">
+              Services
+            </h4>
             <ul className="space-y-3">
               {footerLinks.services.map((link) => (
                 <li key={link}>
-                  <a 
-                    href="#" 
+                  <a
+                    href="#"
                     className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 group"
                   >
                     {link}
@@ -115,13 +124,16 @@ export const Footer = () => {
             </ul>
           </div>
 
+          {/* Company */}
           <div>
-            <h4 className="font-display font-bold text-sm uppercase tracking-wider mb-4">Company</h4>
+            <h4 className="font-display font-bold text-sm uppercase tracking-wider mb-4">
+              Company
+            </h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link}>
-                  <a 
-                    href="#" 
+                  <a
+                    href="#"
                     className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 group"
                   >
                     {link}
@@ -138,14 +150,26 @@ export const Footer = () => {
           <p className="text-sm text-muted-foreground">
             © 2024 S. S. Solution. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              Terms of Service
-            </a>
-          </div>
+
+          {/* 🔥 Highlighted Collaboration */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-sm text-muted-foreground"
+          >
+            Collaborated with{" "}
+            <motion.a
+              href="https://digitalflyhigh.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative font-semibold bg-gradient-to-r from-primary via-blue-500 to-violet-500 bg-clip-text text-transparent"
+              whileHover={{ y: -2 }}
+            >
+              DFHS
+              <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-gradient-to-r from-primary to-violet-500 rounded-full opacity-60" />
+            </motion.a>
+          </motion.p>
         </div>
       </div>
     </footer>
